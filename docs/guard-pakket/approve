@@ -1,0 +1,60 @@
+#!/usr/bin/env bash
+# approve — Gertjans handmatige goedkeuring voor gevoelige acties.
+# ALLEEN draaien via `!` in de Claude Code prompt (of in een eigen terminal). Nooit door Claude.
+#
+#   approve <categorie> [minuten] [--cmd "exact commando"]
+#   approve list
+#   approve revoke [categorie]
+#
+# categorieën: push | outbound | publish | secrets
+# standaard: 10 minuten geldig, 1 keer te gebruiken. Met --cmd alleen voor exact dat commando.
+set -euo pipefail
+
+DIR="$HOME/.claude/approvals"
+CATS="push outbound publish secrets"
+umask 077
+mkdir -p "$DIR"; chmod 700 "$DIR"
+
+usage() { sed -n '2,10p' "$0"; exit 1; }
+cmd="${1:-}"; [ -n "$cmd" ] || usage
+
+case "$cmd" in
+  list)
+    now=$(date +%s); found=0
+    for f in "$DIR"/*.json; do
+      [ -e "$f" ] || continue
+      exp=$(jq -r .expires "$f"); left=$(( exp - now ))
+      if [ "$left" -gt 0 ]; then
+        echo "$(basename "$f" .json): nog ${left}s, uses=$(jq -r .uses "$f"), exact-commando=$(jq -r 'if .cmd_sha then "ja" else "nee" end' "$f")"; found=1
+      else rm -f "$f"; fi
+    done
+    [ "$found" = 1 ] || echo "geen actieve goedkeuringen"
+    ;;
+  revoke)
+    if [ -n "${2:-}" ]; then rm -f "$DIR/$2.json"; else rm -f "$DIR"/*.json; fi
+    echo "ingetrokken"
+    ;;
+  *)
+    cat=$cmd; shift
+    echo " $CATS " | grep -q " $cat " || { echo "onbekende categorie: $cat (kies uit: $CATS)"; exit 1; }
+    mins=10; exact=""
+    while [ $# -gt 0 ]; do
+      case "$1" in
+        --cmd) exact="${2:?--cmd vereist een commando}"; shift 2 ;;
+        ''|*[!0-9]*) echo "ongeldig argument: $1"; exit 1 ;;
+        *) mins=$1; shift ;;
+      esac
+    done
+    [ "$mins" -ge 1 ] && [ "$mins" -le 60 ] || { echo "minuten moet 1-60 zijn"; exit 1; }
+    exp=$(( $(date +%s) + mins * 60 ))
+    if [ -n "$exact" ]; then
+      sha=$(printf '%s' "$exact" | sed 's/^[[:space:]]*//;s/[[:space:]]*$//' | sha256sum | cut -d' ' -f1)
+      jq -n --argjson e "$exp" --arg s "$sha" '{expires:$e, uses:1, cmd_sha:$s}' > "$DIR/$cat.json"
+      echo "goedgekeurd: '$cat' voor exact dat commando, ${mins} min, 1x"
+    else
+      jq -n --argjson e "$exp" '{expires:$e, uses:1}' > "$DIR/$cat.json"
+      echo "goedgekeurd: '$cat' voor het eerstvolgende commando in die categorie, ${mins} min, 1x"
+    fi
+    chmod 600 "$DIR/$cat.json"
+    ;;
+esac
