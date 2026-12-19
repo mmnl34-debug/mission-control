@@ -2,9 +2,8 @@ export const dynamic = 'force-dynamic'
 
 import { Users, TrendingUp, FileText, CheckCircle2, Plus, ExternalLink } from 'lucide-react'
 import Link from 'next/link'
+import { SB_URL, SB_KEY } from '@/lib/db'
 
-const SB_URL = process.env.NEXT_PUBLIC_SUPABASE_URL!
-const SB_KEY = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
 const HEADERS = { apikey: SB_KEY, Authorization: `Bearer ${SB_KEY}` }
 
 type Task = { id: string; title: string; status: string; priority: number; created_at: string }

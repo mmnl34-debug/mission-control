@@ -1,9 +1,18 @@
 import { createClient } from '@supabase/supabase-js'
+import { SB_URL, SB_KEY } from '@/lib/db'
+import { createChannel } from '@/lib/live'
 
-const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL!
-const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
+const client = createClient(SB_URL, SB_KEY)
 
-export const supabase = createClient(supabaseUrl, supabaseAnonKey)
+// Only what the browser components use. Live updates are polled, see lib/live.ts.
+export const supabase = {
+  from: client.from.bind(client),
+  channel: (name: string) => {
+    void name
+    return createChannel(client)
+  },
+  removeChannel: (channel: ReturnType<typeof createChannel>) => channel.unsubscribe(),
+}
 
 export type AgentSession = {
   id: string

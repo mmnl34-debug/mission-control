@@ -2,6 +2,7 @@ import Anthropic from '@anthropic-ai/sdk'
 import { ANTHROPIC_API_KEY } from './config'
 import { AGENT_BY_CHANNEL, AGENT_BY_KEY, type AgentDef } from './agents-registry'
 import { postMessage, conversationsInfo } from './client'
+import { SB_URL, SB_KEY } from '@/lib/db'
 
 const anthropic = new Anthropic({ apiKey: ANTHROPIC_API_KEY })
 
@@ -25,8 +26,8 @@ async function logCost(params: {
   outputTokens: number
   costUsd: number
 }) {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL
-  const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
+  const url = SB_URL
+  const key = SB_KEY
   if (!url || !key) return
   try {
     await fetch(`${url}/rest/v1/cost_tracking`, {

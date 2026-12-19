@@ -2,9 +2,7 @@ export const dynamic = 'force-dynamic'
 
 import { NextResponse } from 'next/server'
 import { createClient } from '@supabase/supabase-js'
-
-const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL!
-const SUPABASE_KEY = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
+import { SB_URL as SUPABASE_URL, SB_KEY as SUPABASE_KEY } from '@/lib/db'
 
 export async function GET() {
   const sb = createClient(SUPABASE_URL, SUPABASE_KEY)

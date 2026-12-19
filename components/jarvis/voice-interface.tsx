@@ -1,11 +1,9 @@
 'use client'
 
 import { useState, useEffect, useRef, useCallback } from 'react'
+import { SB_URL, SB_KEY } from '@/lib/db'
 
 type JarvisState = 'idle' | 'listening' | 'processing' | 'speaking'
-
-const SB_URL = process.env.NEXT_PUBLIC_SUPABASE_URL!
-const SB_KEY = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
 
 // Detecteer sluit-intentie lokaal (geen API call nodig)
 function isCloseCommand(t: string): boolean {

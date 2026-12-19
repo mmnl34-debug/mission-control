@@ -1,9 +1,8 @@
 export const dynamic = 'force-dynamic'
 
 import { NextRequest, NextResponse } from 'next/server'
+import { SB_URL, SB_KEY } from '@/lib/db'
 
-const SB_URL = process.env.NEXT_PUBLIC_SUPABASE_URL!
-const SB_KEY = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
 const WEBHOOK_SECRET = process.env.WEBHOOK_SECRET!
 
 export async function POST(req: NextRequest) {

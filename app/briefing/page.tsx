@@ -2,9 +2,8 @@ export const dynamic = 'force-dynamic'
 
 import { type Task, type Note, type PlannerEvent, type AgendaCategory, type AgentSession, type CostRecord } from '@/lib/supabase'
 import { BriefingPage } from '@/components/briefing-page'
+import { SB_URL, SB_KEY } from '@/lib/db'
 
-const SB_URL = process.env.NEXT_PUBLIC_SUPABASE_URL!
-const SB_KEY = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
 const SB_HEADERS = { apikey: SB_KEY, Authorization: `Bearer ${SB_KEY}` }
 
 async function sbFetch(path: string) {

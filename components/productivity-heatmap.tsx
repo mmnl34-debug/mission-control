@@ -2,9 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import { Activity } from 'lucide-react'
-
-const SB_URL = process.env.NEXT_PUBLIC_SUPABASE_URL!
-const SB_KEY = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
+import { SB_URL, SB_KEY } from '@/lib/db'
 
 type DayCell = { date: string; count: number; level: 0 | 1 | 2 | 3 | 4 }
 

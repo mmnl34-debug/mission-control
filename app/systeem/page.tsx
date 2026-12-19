@@ -40,6 +40,7 @@ const SKILL_CATS = [
 
 const ENV_CHECKS = [
   { key: 'Supabase URL',   envKey: 'NEXT_PUBLIC_SUPABASE_URL' },
+  { key: 'Supabase secret', envKey: 'SUPABASE_SECRET_KEY' },
   { key: 'OpenWeatherMap', envKey: 'OPENWEATHER_API_KEY' },
   { key: 'Resend API',     envKey: 'RESEND_API_KEY' },
   { key: 'Cron Secret',    envKey: 'CRON_SECRET' },

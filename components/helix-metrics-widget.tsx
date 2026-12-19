@@ -1,8 +1,6 @@
 import { ArrowUpRight, Users, TrendingUp, CheckCircle } from 'lucide-react'
 import Link from 'next/link'
-
-const SB_URL = process.env.NEXT_PUBLIC_SUPABASE_URL!
-const SB_KEY = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
+import { SB_URL, SB_KEY } from '@/lib/db'
 
 type ContactTask = { id: string; title: string; status: string; created_at: string }
 

@@ -6,9 +6,8 @@ import { nl } from 'date-fns/locale'
 import { CostsChart } from '@/components/costs-chart'
 import { ModelPie } from '@/components/model-pie'
 import { fmtEur, toEur } from '@/lib/currency'
+import { SB_URL, SB_KEY } from '@/lib/db'
 
-const SB_URL = process.env.NEXT_PUBLIC_SUPABASE_URL!
-const SB_KEY = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
 const SB_HEADERS = { apikey: SB_KEY, Authorization: `Bearer ${SB_KEY}` }
 
 async function getData() {

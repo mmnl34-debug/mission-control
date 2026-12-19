@@ -2,9 +2,8 @@ export const dynamic = 'force-dynamic'
 
 import { type Task } from '@/lib/supabase'
 import { TasksPage } from '@/components/tasks-page'
+import { SB_URL, SB_KEY } from '@/lib/db'
 
-const SB_URL = process.env.NEXT_PUBLIC_SUPABASE_URL!
-const SB_KEY = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
 const SB_HEADERS = { apikey: SB_KEY, Authorization: `Bearer ${SB_KEY}` }
 
 async function getData() {

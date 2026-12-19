@@ -3,9 +3,8 @@
 import { useCallback, useEffect, useState } from 'react'
 import { Target, Plus, Check, Pause, Trash2, Calendar, X } from 'lucide-react'
 import type { Goal } from '@/lib/supabase'
+import { SB_URL, SB_KEY } from '@/lib/db'
 
-const SB_URL = process.env.NEXT_PUBLIC_SUPABASE_URL!
-const SB_KEY = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
 const HEADERS = { apikey: SB_KEY, Authorization: `Bearer ${SB_KEY}`, 'Content-Type': 'application/json' }
 
 async function sbFetch(path: string) {

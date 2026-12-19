@@ -6,12 +6,10 @@ import { createClient, type SupabaseClient } from '@supabase/supabase-js'
 import { postMessage } from '@/lib/slack/client'
 import { assertSlackConfigured } from '@/lib/slack/config'
 import type { Task, CostRecord } from '@/lib/supabase'
+import { SB_URL as SUPABASE_URL, SB_KEY as SUPABASE_ANON } from '@/lib/db'
 
 const CRON_SECRET = process.env.CRON_SECRET || ''
 const STANDUP_CHANNEL = process.env.SLACK_STANDUP_CHANNEL || '#orchestrator'
-const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL!
-const SUPABASE_ANON = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
-
 function authorize(req: NextRequest): boolean {
   if (!CRON_SECRET) return false
   const auth = req.headers.get('authorization') || ''

@@ -2,13 +2,12 @@ export const dynamic = 'force-dynamic'
 export const maxDuration = 20
 
 import { NextRequest, NextResponse } from 'next/server'
+import { SB_URL, SB_KEY as SB_KEY_PUBLIC } from '@/lib/db'
 
 const CRON_SECRET   = process.env.CRON_SECRET || ''
 const RESEND_KEY    = process.env.RESEND_API_KEY || ''
 const FROM_EMAIL    = process.env.BRIEFING_FROM_EMAIL || 'noreply@missioncontrol.dev'
 const TO_EMAIL      = process.env.BRIEFING_TO_EMAIL || 'mmnl34@gmail.com'
-const SB_URL        = process.env.NEXT_PUBLIC_SUPABASE_URL!
-const SB_KEY_PUBLIC = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
 const SB_HEADERS    = { apikey: SB_KEY_PUBLIC, Authorization: `Bearer ${SB_KEY_PUBLIC}` }
 
 function authorize(req: NextRequest): boolean {

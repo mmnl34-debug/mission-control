@@ -3,9 +3,7 @@
 import { useEffect, useState } from 'react'
 import { parseISO, differenceInMinutes } from 'date-fns'
 import { Bell, X } from 'lucide-react'
-
-const SB_URL = process.env.NEXT_PUBLIC_SUPABASE_URL!
-const SB_KEY = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
+import { SB_URL, SB_KEY } from '@/lib/db'
 
 type SlimEvent = {
   id: string

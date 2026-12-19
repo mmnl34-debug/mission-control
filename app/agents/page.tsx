@@ -3,9 +3,8 @@ export const dynamic = 'force-dynamic'
 import { format } from 'date-fns'
 import { AgentsClient } from '@/components/agents-client'
 import { AgentEfficiency } from '@/components/agent-efficiency'
+import { SB_URL, SB_KEY } from '@/lib/db'
 
-const SB_URL = process.env.NEXT_PUBLIC_SUPABASE_URL!
-const SB_KEY = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
 const SB_HEADERS = { apikey: SB_KEY, Authorization: `Bearer ${SB_KEY}` }
 
 async function sbFetch(path: string) {

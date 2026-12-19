@@ -2,13 +2,12 @@ export const dynamic = 'force-dynamic'
 export const maxDuration = 30
 
 import { NextRequest, NextResponse } from 'next/server'
+import { SB_URL, SB_KEY } from '@/lib/db'
 
 const CRON_SECRET = process.env.CRON_SECRET || ''
 const RESEND_API_KEY = process.env.RESEND_API_KEY || ''
 const FROM_EMAIL = process.env.BRIEFING_FROM_EMAIL || 'briefing@yourdomain.com'
 const TO_EMAIL = process.env.BRIEFING_TO_EMAIL || 'mmnl34@gmail.com'
-const SB_URL = process.env.NEXT_PUBLIC_SUPABASE_URL!
-const SB_KEY = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
 const SB_HEADERS = { apikey: SB_KEY, Authorization: `Bearer ${SB_KEY}` }
 const USD_TO_EUR = 0.92
 

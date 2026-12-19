@@ -2,9 +2,7 @@ import { createClient, type SupabaseClient } from '@supabase/supabase-js'
 import { postMessage } from '@/lib/slack/client'
 import { assertSlackConfigured } from '@/lib/slack/config'
 import type { AlertRule } from '@/lib/supabase'
-
-const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL!
-const SUPABASE_ANON = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
+import { SB_URL as SUPABASE_URL, SB_KEY as SUPABASE_ANON } from '@/lib/db'
 
 function amsterdamDate(offsetDays = 0): string {
   const now = new Date()

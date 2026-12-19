@@ -2,9 +2,8 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { Check, FileText, ListTodo, Zap } from 'lucide-react'
+import { SB_URL, SB_KEY } from '@/lib/db'
 
-const SB_URL = process.env.NEXT_PUBLIC_SUPABASE_URL!
-const SB_KEY = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
 const HEADERS = { apikey: SB_KEY, Authorization: `Bearer ${SB_KEY}`, 'Content-Type': 'application/json' }
 
 export function QuickCapture() {

@@ -4,9 +4,8 @@ import { FolderKanban, Circle, CheckCircle2, PauseCircle, Archive } from 'lucide
 import { format } from 'date-fns'
 import { nl } from 'date-fns/locale'
 import { NewProjectButton } from '@/components/new-project-button'
+import { SB_URL, SB_KEY } from '@/lib/db'
 
-const SB_URL = process.env.NEXT_PUBLIC_SUPABASE_URL!
-const SB_KEY = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
 const SB_HEADERS = { apikey: SB_KEY, Authorization: `Bearer ${SB_KEY}` }
 
 async function getData() {

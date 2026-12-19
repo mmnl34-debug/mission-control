@@ -2,9 +2,8 @@
 
 import { useEffect, useState, useCallback } from 'react'
 import { AlertTriangle, Calendar, X, CheckCircle } from 'lucide-react'
+import { SB_URL, SB_KEY } from '@/lib/db'
 
-const SB_URL = process.env.NEXT_PUBLIC_SUPABASE_URL!
-const SB_KEY = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
 const H = { apikey: SB_KEY, Authorization: `Bearer ${SB_KEY}` }
 
 type Alert = { type: 'task' | 'event'; message: string; count: number }

@@ -1,6 +1,4 @@
-const SB_URL = process.env.NEXT_PUBLIC_SUPABASE_URL!
-const SB_KEY = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
-
+import { SB_URL, SB_KEY } from '@/lib/db'
 type ServiceStatus = {
   name: string
   status: 'up' | 'down' | 'degraded'
@@ -35,7 +33,7 @@ export async function ServiceHealth() {
       headers: { 'User-Agent': 'mission-control-dashboard' },
     }),
     pingService('ElevenLabs', 'https://api.elevenlabs.io/v1/voices?page_size=1', {
-      headers: { 'xi-api-key': 'sk_f5cbfbb7238641630a3a4befac3183fab4671aa390566ad3' },
+      headers: { 'xi-api-key': process.env.ELEVENLABS_API_KEY ?? '' },
     }),
   ])
 
